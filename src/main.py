@@ -12,8 +12,9 @@ def main():
         wrong_festival_info()
     else:
         festival_name = sys.argv[1].lower()
+        file_format = sys.argv[2].lower() if len(sys.argv) >= 3 else 'json'
         bands = choose_crawler(festival_name)
-        save_bands(festival_name, bands)
+        save_bands(festival_name, bands, file_format)
         
 if __name__ == "__main__":
     main()
