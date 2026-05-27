@@ -28,6 +28,10 @@ def main_rfp(driver: webdriver.Firefox):
 
         header = driver.find_element(By.CSS_SELECTOR, name_selector).get_attribute('innerHTML')
         match = country_code_matcher.search(header)
+
+        if match is None:
+            continue
+        
         band_name = header[0:match.start()].strip()
         country_code = match.group(1)
 

@@ -38,12 +38,14 @@ def main_rfp_timetable(driver: webdriver.Firefox):
                     By.CSS_SELECTOR, entry_band_name_selector
                 ).text
                 time = entry.find_element(By.CSS_SELECTOR, entry_time_selector).text
+                start, end = time.split(' – ')
 
                 band_entry = {
-                    "band_name": name,
-                    "stage": stage_name,
                     "day": day_name,
-                    "time": time,
+                    "stage": stage_name,
+                    "start": start,
+                    "end": end,
+                    "band_name": name,
                 }
 
                 output.append(band_entry)
